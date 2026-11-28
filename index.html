@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e47629"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Abacus"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>Mental Abacus V7.3.7</title><style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e47629"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Abacus"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>Mental Abacus V7.3.8</title><style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#203244;background:#f4f6fa}*{box-sizing:border-box}body{margin:0;padding:15px}.app{max-width:640px;margin:auto}h1{font-size:25px;margin:10px 0 3px}p,.muted{color:#627385}.panel{background:white;border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 4px 20px #14233812}.settings{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{font-size:13px;font-weight:700}select,input{width:100%;padding:12px;border:1px solid #cdd7df;border-radius:11px;background:#fff;font-size:16px;margin-top:6px}button{background:#e87829;color:white;border:0;border-radius:12px;padding:14px 19px;font-size:16px;font-weight:750;cursor:pointer}button.secondary{background:#e8edf3;color:#233b50}.actions{display:flex;gap:9px;flex-wrap:wrap}.hidden{display:none!important}.stats{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:center}.numbers{display:flex;flex-direction:column;align-items:flex-end;width:max-content;min-width:115px;margin:24px auto 18px;font-size:clamp(34px,9vw,57px);font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}.numbers div{width:100%;text-align:right}.numbers div:last-child{border-bottom:3px solid #23384a;padding-bottom:8px}.answer{display:block;max-width:280px;margin:10px auto;font-size:29px;text-align:center}.center{text-align:center}.small{font-size:13px;color:#647789}.countdown-number{font-size:clamp(100px,30vw,180px);font-weight:900;color:#e87829;line-height:1.3;animation:pop .65s ease-out}.flash-number{font-size:clamp(70px,19vw,120px);min-height:170px;justify-content:center;align-items:center}.flash-number div:last-child{border:0}.flash-number div{text-align:center}@keyframes pop{from{transform:scale(.55);opacity:.3}to{transform:scale(1);opacity:1}}.timer{font-size:20px;font-weight:800;color:#d86c1e;font-variant-numeric:tabular-nums}.results{line-height:2}.results b{font-size:18px}#feedback{min-height:26px}.review-card{border:1px solid #e3eaf0;border-radius:13px;padding:14px;margin:12px 0;background:#fbfcfe}.review-card h3{font-size:16px;margin:0 0 8px}.review-expression{font-size:22px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums;white-space:pre-line;text-align:right;width:max-content;margin:8px auto;border-bottom:2px solid #23384a;padding:0 10px 6px}.review-detail{font-size:14px;margin:5px 0}.review-detail strong{font-size:16px}.review-note{font-size:13px;color:#647789} 
 /* Optional theme palette. Light remains default. */
 :root{color-scheme:light;--page:#f4f6fa;--surface:#fff;--text:#203244;--muted:#627385;--field-border:#cdd7df;--secondary:#e8edf3;--secondary-text:#233b50;--review:#fbfcfe;--review-border:#e3eaf0;--line:#23384a;--shadow:#14233812}
@@ -9,9 +9,13 @@ html{background:var(--page);min-height:100%;min-height:100dvh}body{background:va
 
 .ipad-pad{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);color:var(--text);border-top:2px solid var(--field-border);box-shadow:0 -8px 35px #0003;padding:12px 12px calc(12px + env(safe-area-inset-bottom));max-height:48dvh;overflow:auto}
 .ipad-pad[hidden]{display:none!important}
-.ipad-pad{transform:translateY(0);visibility:visible;transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s;will-change:transform}
-.ipad-pad.pad-closed{transform:translateY(105%);visibility:hidden;pointer-events:none;transition:transform .25s ease-in,visibility 0s linear .25s}
-@media(prefers-reduced-motion:reduce){.ipad-pad,.ipad-pad.pad-closed{transition:none!important}}.ipad-pad-header{display:flex;align-items:center;justify-content:space-between;max-width:420px;margin:0 auto 7px;font-size:14px;font-weight:700}.ipad-pad-header button{padding:5px 12px;font-size:15px}
+.ipad-pad{transform:translate3d(0,0,0);visibility:visible;will-change:transform}
+.ipad-pad.pad-closed{transform:translate3d(0,110%,0);visibility:hidden;pointer-events:none}
+@keyframes pad-slide-up{from{transform:translate3d(0,110%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes pad-slide-down{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,110%,0)}}
+.ipad-pad.pad-opening{animation:pad-slide-up .36s cubic-bezier(.2,.8,.2,1) both}
+.ipad-pad.pad-closing{animation:pad-slide-down .30s cubic-bezier(.4,0,.8,1) both}
+@media(prefers-reduced-motion:reduce){.ipad-pad.pad-opening,.ipad-pad.pad-closing{animation-duration:.01ms!important}}.ipad-pad-header{display:flex;align-items:center;justify-content:space-between;max-width:420px;margin:0 auto 7px;font-size:14px;font-weight:700}.ipad-pad-header button{padding:5px 12px;font-size:15px}
 .numeric-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px;margin:0 auto;touch-action:manipulation}
 .numeric-pad button{font-size:23px;min-height:44px;padding:5px;border-radius:11px;background:var(--secondary);color:var(--secondary-text);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .numeric-pad button.keypad-submit{background:#e87829;color:white;font-size:18px}.numeric-pad button:active{filter:brightness(.86)}
@@ -130,14 +134,45 @@ function updateIPadQuestionLayout(){
  root.style.setProperty('--ipad-question-center',(statsBottom+safeGap+available/2)+'px');
  root.style.setProperty('--ipad-question-space',available+'px');
 }
+let padAnimationSequence=0;
+function finishClosingPad(){
+ document.documentElement.classList.remove('ipad-pad-open');
+ for(const key of ['--ipad-pad-height','--ipad-question-font','--ipad-question-center','--ipad-question-space'])document.documentElement.style.removeProperty(key);
+}
 function toggleIPadPad(visible){
  if(!isIOS)return;
- ipadPad.classList.toggle('pad-closed',!visible);
+ const seq=++padAnimationSequence;
+ const wantsMotion=!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ipadPad.classList.remove('pad-opening','pad-closing');
+ // Restart CSS animations on every user action, including rapid re-open.
+ void ipadPad.offsetWidth;
  ipadPad.inert=!visible;
  ipadPad.setAttribute('aria-hidden',String(!visible));
- document.documentElement.classList.toggle('ipad-pad-open',visible);
- if(visible)updateIPadQuestionLayout();
- else for(const key of ['--ipad-pad-height','--ipad-question-font','--ipad-question-center','--ipad-question-space'])document.documentElement.style.removeProperty(key);
+ if(visible){
+  ipadPad.classList.remove('pad-closed');
+  document.documentElement.classList.add('ipad-pad-open');
+  updateIPadQuestionLayout();
+  if(wantsMotion)ipadPad.classList.add('pad-opening');
+  if(wantsMotion){
+   const done=()=>{if(seq===padAnimationSequence)ipadPad.classList.remove('pad-opening')};
+   ipadPad.addEventListener('animationend',done,{once:true});
+  }
+ }else{
+  if(ipadPad.classList.contains('pad-closed')){finishClosingPad();return}
+  if(!wantsMotion){ipadPad.classList.add('pad-closed');finishClosingPad();return}
+  ipadPad.classList.add('pad-closing');
+  const close=()=>{
+   if(seq!==padAnimationSequence)return;
+   ipadPad.classList.add('pad-closed');
+   ipadPad.classList.remove('pad-closing');
+   finishClosingPad();
+  };
+  ipadPad.addEventListener('animationend',close,{once:true});
+  // A visibility change may suppress animationend; recover safely.
+  document.addEventListener('visibilitychange',()=>{
+   if(document.hidden&&seq===padAnimationSequence)close();
+  },{once:true});
+ }
 }
 window.addEventListener('resize',updateIPadQuestionLayout);
 answerInput.addEventListener('click',()=>{if(isIOS&&active&&!locked&&!$('answerForm').classList.contains('hidden'))toggleIPadPad(true)});
